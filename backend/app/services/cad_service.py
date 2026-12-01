@@ -79,10 +79,9 @@ class CadService:
         thickness_votes = []
         for i, f1 in enumerate(planar_faces):
             for f2 in planar_faces[i+1:]:
-                if self._are_parallel_opposite(f1, f2):
-                    dist = self._face_distance(f1, f2)
-                    if dist > 0:
-                        thickness_votes.append(dist)
+                thickness = self._thickness_from_planar_pair(f1, f2)
+                if thickness is not None:
+                    thickness_votes.append(thickness)
 
         if not thickness_votes:
             raise ValueError("No parallel face pairs found - not a sheet metal part")
