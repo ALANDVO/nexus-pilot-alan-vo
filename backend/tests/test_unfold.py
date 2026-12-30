@@ -156,3 +156,9 @@ class TestStepLoaderEdgeCases:
         thickness = service._thickness_from_planar_pair(f0, f2)
         assert thickness is None
 
+        # Back and front faces are parallel with opposite normals, thickness = 10
+        f2, f3 = faces[2], faces[3]
+        thickness = service._thickness_from_planar_pair(f2, f3)
+        assert thickness is not None
+        assert abs(thickness - 10.0) < 0.001
+
